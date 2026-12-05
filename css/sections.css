@@ -314,6 +314,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
   overflow: hidden;
+  contain: paint;
   background: var(--surface-2);
   box-shadow: var(--shadow-md);
 }
@@ -337,15 +338,18 @@
 
 .sol-panel__media img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-width: 100%;
   object-fit: cover;
   filter: var(--photo-card-filter);
-  transform: scale(1.02);
+  transform: none;
   transition: transform var(--dur-5) var(--ease-out);
 }
 
-.sol-panel__media:hover img {
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .sol-panel__media:hover img {
+    transform: scale(1.04);
+  }
 }
 
 .sol-panel__media::after {
@@ -407,9 +411,19 @@
     border-color: var(--accent-line);
     background: var(--accent-soft);
   }
+
+  .sol-tab__no {
+    font-size: 10px;
+  }
 }
 
 @media (max-width: 960px) {
+  .step__no,
+  .step__meta,
+  .sol-panel__stat span {
+    font-size: 10px;
+  }
+
   .steps {
     grid-template-columns: 1fr;
   }
@@ -425,11 +439,20 @@
 
   .sol-panel__media {
     order: -1;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 }
 
 @media (max-width: 720px) {
+  .step__no,
+  .step__meta {
+    font-size: 10px;
+  }
+
+  .sol-panel__stat span {
+    font-size: 10.5px;
+  }
+
   .sol-panel__stat {
     flex-direction: column;
     gap: var(--sp-2);

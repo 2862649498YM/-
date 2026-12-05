@@ -69,6 +69,18 @@ canvas {
   max-width: 100%;
 }
 
+/* Every raster image keeps its intrinsic ratio when the width is constrained.
+   Components that intentionally crop (hero/CTA backgrounds, solution media)
+   override height with their own higher-specificity rules. */
+img {
+  height: auto;
+}
+
+picture,
+figure {
+  max-width: 100%;
+}
+
 h1,
 h2,
 h3,

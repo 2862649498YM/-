@@ -305,29 +305,49 @@
 
   function initParallax() {
     var gsap = window.gsap;
-    gsap.utils.toArray("[data-parallax]").forEach(function (image) {
-      var host = image.parentElement;
-      if (!host) return;
-      var speed = parseFloat(image.getAttribute("data-parallax")) || 0.08;
-      var scale = image.getAttribute("data-scale") || "1.14";
-      var move = Math.max(1.5, speed * 40);
 
-      gsap.fromTo(
-        image,
-        { yPercent: -move, scale: parseFloat(scale) || 1.14, force3D: true },
-        {
-          yPercent: move,
-          scale: parseFloat(scale) || 1.14,
-          ease: "none",
-          scrollTrigger: {
-            trigger: host,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.6
+    function createParallax() {
+      gsap.utils.toArray("[data-parallax]").forEach(function (image) {
+        var host = image.parentElement;
+        if (!host) return;
+        var speed = parseFloat(image.getAttribute("data-parallax")) || 0.08;
+        var scale = parseFloat(image.getAttribute("data-scale")) || 1.14;
+        var move = Math.max(1.5, speed * 40);
+
+        gsap.fromTo(
+          image,
+          { yPercent: -move, scale: scale, force3D: true },
+          {
+            yPercent: move,
+            scale: scale,
+            ease: "none",
+            scrollTrigger: {
+              trigger: host,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6
+            }
           }
-        }
-      );
-    });
+        );
+      });
+    }
+
+    /* Parallax is desktop-pointer-only. Phones and tablets keep the photo at
+       scale(1) inside an object-fit: cover box, so its rendered box can never
+       exceed the container. matchMedia also cleans up on rotation. */
+    if (gsap.matchMedia) {
+      var mm = gsap.matchMedia();
+      mm.add("(min-width: 721px) and (hover: hover) and (pointer: fine)", createParallax);
+      return;
+    }
+
+    if (
+      window.innerWidth > 720 &&
+      window.matchMedia &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      createParallax();
+    }
   }
 
   /* ---------- Language switch ---------- */

@@ -215,6 +215,12 @@
   }
 }
 
+@media (max-width: 960px) {
+  .vendor__product {
+    font-size: 10px;
+  }
+}
+
 @media (max-width: 720px) {
   .vendors__head {
     flex-direction: column;
@@ -236,5 +242,9 @@
 
   .vendor__name {
     font-size: 12.5px;
+  }
+
+  .vendor__product {
+    font-size: 10px;
   }
 }

@@ -219,16 +219,40 @@
   }
 }
 
+@media (max-width: 960px) {
+  .trace__head,
+  .trace__foot {
+    font-size: 10px;
+  }
+
+  .trace__goal b {
+    font-size: 10px;
+  }
+
+  .trace__step {
+    font-size: 11px;
+  }
+
+  .trace__meta {
+    font-size: 10px;
+  }
+
+  [data-lang="zh"] .trace__head,
+  [data-lang="zh"] .trace__foot {
+    font-size: 10.5px;
+  }
+}
+
 @media (max-width: 640px) {
   .trace__head {
     padding-inline: 16px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .trace__goal {
     margin-inline: 16px;
     padding: 12px 13px;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .trace__steps {
@@ -239,11 +263,11 @@
     grid-template-columns: 12px 66px minmax(0, 1fr);
     gap: 8px;
     padding-inline: 8px;
-    font-size: 10.5px;
+    font-size: 11px;
   }
 
   .trace__meta {
-    font-size: 9.5px;
+    font-size: 10px;
   }
 
   .trace__bar {
@@ -252,11 +276,11 @@
 
   .trace__foot {
     padding-inline: 16px;
-    font-size: 8.5px;
+    font-size: 10px;
   }
 
   [data-lang="zh"] .trace__foot,
   [data-lang="zh"] .trace__head {
-    font-size: 10px;
+    font-size: 10.5px;
   }
 }

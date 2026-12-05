@@ -190,6 +190,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-2xl);
   overflow: hidden;
+  contain: paint;
   isolation: isolate;
   text-align: center;
 }
@@ -200,6 +201,8 @@
   z-index: 0;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: cover;
   object-position: 50% 58%;
   filter: var(--photo-filter);
@@ -328,7 +331,29 @@
   }
 }
 
+@media (max-width: 960px) {
+  .fact__index,
+  .trust__index {
+    font-size: 10px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cta__photo {
+    transform: none;
+  }
+}
+
 @media (max-width: 720px) {
+  .cta__photo {
+    transform: none;
+  }
+
+  .fact__index,
+  .trust__index {
+    font-size: 10px;
+  }
+
   .facts__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
