@@ -1,0 +1,234 @@
+/* 首屏示例运行卡片：以「一次真实运行」代替产品配图。 */
+
+.trace {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.trace::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 58%);
+  pointer-events: none;
+}
+
+/* 一条扫描线，暗示「正在运行」，不参与布局 */
+.trace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--accent-soft), transparent);
+  opacity: 0;
+  animation: trace-scan 6s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes trace-scan {
+  0% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(520px);
+    opacity: 0;
+  }
+}
+
+.trace__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.trace__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+
+.trace__live i {
+  position: relative;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.trace__live i::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  animation: trace-ping 2.4s var(--ease-out) infinite;
+}
+
+@keyframes trace-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.trace__id {
+  color: var(--text-2);
+}
+
+.trace__time {
+  margin-left: auto;
+}
+
+.trace__goal {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.trace__goal b {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-right: 6px;
+}
+
+.trace__steps {
+  display: grid;
+  padding: 6px 0;
+}
+
+.trace__step {
+  display: grid;
+  grid-template-columns: 14px 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.trace__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition: background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+
+.trace__key {
+  color: inherit;
+}
+
+.trace__meta {
+  justify-self: end;
+  text-align: right;
+  font-size: 10.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trace__step.is-done {
+  color: var(--text-2);
+}
+
+.trace__step.is-done .trace__dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.trace__step.is-active {
+  color: var(--text);
+}
+
+.trace__step.is-active .trace__dot {
+  background: var(--text);
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  animation: trace-dot 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes trace-dot {
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+.trace__step.is-active .trace__meta {
+  color: var(--text-2);
+}
+
+.trace__bar {
+  height: 2px;
+  margin: 4px 16px 0;
+  background: var(--line-soft);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.trace__bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 700ms var(--ease-out);
+}
+
+.trace__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .trace::after,
+  .trace__live i::after,
+  .trace__step.is-active .trace__dot {
+    animation: none;
+  }
+}

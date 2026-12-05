@@ -1,0 +1,368 @@
+/* 骨架层：头部导航、品牌标、语言切换、移动端抽屉、页脚。 */
+
+/* ---------- 头部 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--header-bg);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
+}
+
+.site-header.is-stuck {
+  border-bottom-color: var(--line-soft);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  height: var(--header-h);
+}
+
+/* 品牌标：JPG 本身是黑底白字，用背景裁切把大片留白切掉，
+   黑色底与两套主题的深色砖块都成立，不做反色处理。 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* 品牌标：JPG 本身是黑底白字，用背景裁切把大片留白切掉。
+   源图 539×539，字形包围盒实测 160,188–371,352；按 184% 缩放后
+   字形约占方砖 72%，四周留出细边距。 */
+.brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background-color: #000;
+  background-image: url("../assets/logo-tc.jpg");
+  background-repeat: no-repeat;
+  background-size: 184% auto;
+  background-position: 48.3% 50.2%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1;
+}
+
+.brand__cn {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--text-3);
+}
+
+.brand__en {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  color: var(--text);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.site-nav__link {
+  position: relative;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  border-radius: var(--r-sm);
+  transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+
+.site-nav__link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.site-nav__link.is-active {
+  color: var(--text);
+}
+
+.site-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-left: auto;
+}
+
+/* 语言切换：两个可点项，任何时候都能看出当前语言 */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+}
+
+.lang-switch__btn {
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+  border-radius: var(--r-pill);
+  transition: color var(--dur-1) var(--ease-out), background-color var(--dur-1) var(--ease-out);
+}
+
+.lang-switch__btn:hover {
+  color: var(--text-2);
+}
+
+.lang-switch__btn.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* 图标按钮（主题、菜单） */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .icon-btn .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .icon-btn .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-btn .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .icon-btn .icon-moon {
+  display: block;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle.is-open {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+/* ---------- 移动端抽屉 ---------- */
+.drawer {
+  position: fixed;
+  inset: var(--header-h) 0 auto 0;
+  z-index: var(--z-drawer);
+  padding: var(--sp-5) var(--gutter) var(--sp-6);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-102%);
+  visibility: hidden;
+  transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3);
+}
+
+.drawer.is-open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.drawer__list {
+  display: grid;
+  gap: 2px;
+  margin-bottom: var(--sp-5);
+}
+
+.drawer__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-3) 0;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+}
+
+.drawer__link span:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-3);
+}
+
+.drawer .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-soft);
+  padding-block: var(--sp-9) var(--sp-6);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: var(--sp-6);
+  padding-bottom: var(--sp-8);
+}
+
+.footer__brand {
+  max-width: 300px;
+}
+
+.footer__tagline {
+  margin-top: var(--sp-4);
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  max-width: 28ch;
+}
+
+/* 对外唯一联系方式，页脚固定出现一个 */
+.footer__mail {
+  display: inline-block;
+  margin-top: var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line-soft);
+  transition: color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+}
+
+.footer__mail:hover {
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+
+.footer__col-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: var(--sp-4);
+}
+
+.footer__links {
+  display: grid;
+  gap: 10px;
+}
+
+.footer__links a {
+  font-size: var(--text-sm);
+  color: var(--text-2);
+  transition: color var(--dur-1) var(--ease-out);
+}
+
+.footer__links a:hover {
+  color: var(--text);
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.footer__bottom a:hover {
+  color: var(--text-2);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .site-nav {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-7) var(--sp-6);
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 60px;
+  }
+
+  .site-header__actions {
+    gap: var(--sp-2);
+  }
+
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
