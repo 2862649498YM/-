@@ -6,3 +6,4 @@ logo-TC.JPG
 .DS_Store
 Thumbs.db
 *.log
+deploy.sh
