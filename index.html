@@ -13,12 +13,17 @@
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/logo-tc.jpg" />
 
+  <!-- 安全策略：脚本只允许同源，外链只放行 Google Fonts 的样式与字体文件。
+       style 放开 inline 是因为页面用 style="--d:120ms" 传动画延迟，风险低于脚本。
+       frame-ancestors 在 meta 里无效，靠 js/boot.js 兜底。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-    media="print" onload="this.media='all'" />
+    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
@@ -27,16 +32,9 @@
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/trace.css" />
   <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/auth.css" />
 
-  <script>
-    /* 首帧前定主题，避免深色页面闪一下浅色 */
-    (function () {
-      try {
-        var t = localStorage.getItem("tc.theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-      } catch (e) { }
-    })();
-  </script>
+  <script src="js/theme.boot.js"></script>
 </head>
 
 <body>
@@ -67,6 +65,15 @@
           <button type="button" class="lang-switch__btn" data-lang-target="zh" aria-pressed="false"
             lang="zh-CN">中文</button>
         </div>
+
+        <button type="button" class="btn btn--ghost btn--sm auth-trigger" id="authTrigger" aria-label="Sign in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            aria-hidden="true">
+            <circle cx="12" cy="8.4" r="3.5" />
+            <path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6" />
+          </svg>
+          <span class="auth-trigger__label"></span>
+        </button>
 
         <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to light theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -596,15 +603,9 @@ curl https://api.trustcote.ai/v1/agents/renewal-brief/runs \
   <script defer src="js/trace.service.js"></script>
   <script defer src="js/tabs.service.js"></script>
   <script defer src="js/copy.service.js"></script>
-  <script defer>
-    document.addEventListener("DOMContentLoaded", function () {
-      window.I18n.init();
-      window.Theme.init();
-      window.Reveal.init();
-      window.Tabs.init();
-      // nav / trace / copy 自带初始化，在脚本加载时已执行
-    });
-  </script>
+  <script defer src="js/auth/auth.service.js"></script>
+  <script defer src="js/auth/auth.ui.js"></script>
+  <script defer src="js/boot.js"></script>
 </body>
 
 </html>
