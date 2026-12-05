@@ -1,5 +1,5 @@
-/* 语言服务：切 <html lang>/data-lang、替换带 data-i18n 的节点、同步切换按钮。
-   缺键时回退英文，不静默留空。 */
+/* Language service: switches <html lang>/data-lang, replaces [data-i18n] nodes
+   and [data-i18n-aria] labels. Missing keys fall back to English, never blank. */
 (function () {
   var STORE_KEY = "tc.lang";
   var DEFAULT_LANG = "en";
@@ -18,7 +18,7 @@
     try {
       localStorage.setItem(STORE_KEY, value);
     } catch (e) {
-      /* 隐私模式下写不进去，不影响本次会话 */
+      /* Private mode: the current session still works. */
     }
   }
 
@@ -31,7 +31,23 @@
     });
   }
 
-  function apply(next) {
+  /* The dictionary may contain <br>, <em> and <b>. Escape everything first,
+     then restore only those three tags. Keeps innerHTML from becoming a sink
+     if the copy ever moves to an API or a translation platform. */
+  var ESCAPE = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  var SAFE_TAG = /&lt;(\/?)(br|em|b)\s*\/?&gt;/g;
+
+  function richText(value) {
+    return String(value == null ? "" : value)
+      .replace(/[&<>"']/g, function (ch) {
+        return ESCAPE[ch];
+      })
+      .replace(SAFE_TAG, function (match, close, tag) {
+        return "<" + close + tag + ">";
+      });
+  }
+
+  function apply(next, shouldPersist) {
     var code = dicts[next] ? next : DEFAULT_LANG;
     var dict = dicts[code];
     var fallback = dicts[DEFAULT_LANG];
@@ -40,13 +56,19 @@
     document.documentElement.lang = code === "zh" ? "zh-CN" : "en";
     document.documentElement.setAttribute("data-lang", code);
 
-    /* 字典是本地静态字符串，不含外部输入，故可用 innerHTML 承载 <br>/<em> */
     var nodes = document.querySelectorAll("[data-i18n]");
     Array.prototype.forEach.call(nodes, function (node) {
       var key = node.getAttribute("data-i18n");
       var value = dict[key] != null ? dict[key] : fallback[key];
       if (value == null) return;
-      node.innerHTML = value;
+      node.innerHTML = richText(value);
+    });
+
+    var ariaNodes = document.querySelectorAll("[data-i18n-aria]");
+    Array.prototype.forEach.call(ariaNodes, function (node) {
+      var key = node.getAttribute("data-i18n-aria");
+      var value = dict[key] != null ? dict[key] : fallback[key];
+      if (value != null) node.setAttribute("aria-label", value);
     });
 
     if (dict["meta.title"]) document.title = dict["meta.title"];
@@ -54,25 +76,30 @@
     if (desc && dict["meta.desc"]) desc.setAttribute("content", dict["meta.desc"]);
 
     syncSwitches();
-    persist(code);
+    if (shouldPersist !== false) persist(code);
 
-    /* 通知依赖语言的服务（如 aria 文案） */
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang: code } }));
   }
 
   function init() {
-    apply(readStored() || DEFAULT_LANG);
+    /* Do not write the default language on first paint: after a privacy
+       cleanup the only localStorage key should be the cleanup marker. */
+    apply(readStored() || DEFAULT_LANG, false);
 
-    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-target]"), function (btn) {
-      btn.addEventListener("click", function () {
-        apply(btn.getAttribute("data-lang-target"));
-      });
-    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-lang-target]"),
+      function (btn) {
+        btn.addEventListener("click", function () {
+          apply(btn.getAttribute("data-lang-target"), true);
+        });
+      }
+    );
   }
 
   window.I18n = {
     init: init,
     apply: apply,
+    richText: richText,
     getLang: function () {
       return lang;
     },

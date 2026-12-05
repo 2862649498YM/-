@@ -16,7 +16,7 @@
     root.setAttribute("data-theme", theme);
 
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f7f7f5" : "#060708");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f3f0e7" : "#06080b");
 
     var btn = document.getElementById("themeBtn");
     if (!btn) return;

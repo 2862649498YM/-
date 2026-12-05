@@ -1,0 +1,12 @@
+/* Images are not draggable; everything else in the page behaves natively. */
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ?guard=off restores native image dragging as well. */
+html.guard-off img {
+  -webkit-user-drag: auto;
+  user-select: auto;
+}

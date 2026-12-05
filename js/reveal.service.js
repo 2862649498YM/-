@@ -1,14 +1,14 @@
-/* 滚动进场与数字滚动。都只触发一次，减少长页面的持续计算。 */
+/* Fallback reveals and counters for browsers without GSAP (or with motion
+   disabled). When motion.service.js is active it owns both and this file exits. */
 (function () {
-  var reduceMotion =
+  var reduce =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- 进场 ---------- */
   function initReveal() {
     var nodes = document.querySelectorAll(".reveal");
     if (!nodes.length) return;
 
-    if (!("IntersectionObserver" in window) || reduceMotion) {
+    if (!("IntersectionObserver" in window) || reduce) {
       Array.prototype.forEach.call(nodes, function (node) {
         node.classList.add("is-in");
       });
@@ -30,25 +30,24 @@
       observer.observe(node);
     });
 
-    /* 兜底：观察器若因为零高度或虚拟视口等原因漏发回调，
-       1.2 秒后把已在视口内的节点直接显示，避免内容永久透明。 */
-    setTimeout(function () {
+    /* Safety: if the observer misses callbacks (zero-height or virtual
+       viewports), show anything already in view after a short delay. */
+    window.setTimeout(function () {
       Array.prototype.forEach.call(nodes, function (node) {
         if (node.classList.contains("is-in")) return;
         var rect = node.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) node.classList.add("is-in");
       });
-    }, 1200);
+    }, 1400);
   }
 
-  /* ---------- 数字滚动 ---------- */
   function animateOne(node) {
     var target = Number(node.getAttribute("data-count"));
     if (isNaN(target)) return;
     var prefix = node.getAttribute("data-prefix") || "";
     var suffix = node.getAttribute("data-suffix") || "";
 
-    if (reduceMotion || target === 0) {
+    if (reduce || target === 0) {
       node.textContent = prefix + target + suffix;
       return;
     }
@@ -94,7 +93,8 @@
   }
 
   window.Reveal = {
-    init: function () {
+    init: function (handledByMotion) {
+      if (handledByMotion) return;
       initReveal();
       initCounters();
     }

@@ -43,13 +43,35 @@
       paint();
       return;
     }
-    timer = setTimeout(tick, 600);
+    timer = setTimeout(tick, 500);
+  }
+
+  /* The splash covers the hero for a moment; begin the run when it lifts so the
+     first steps are not wasted behind an opaque layer. */
+  function startWhenReady() {
+    var splash = document.getElementById("splash");
+    if (
+      !splash ||
+      document.documentElement.classList.contains("splash-skip") ||
+      splash.classList.contains("is-done")
+    ) {
+      start();
+      return;
+    }
+    var done = false;
+    function run() {
+      if (done) return;
+      done = true;
+      start();
+    }
+    document.addEventListener("splash:done", run, { once: true });
+    setTimeout(run, 800);
   }
 
   paint();
 
   if (!("IntersectionObserver" in window)) {
-    start();
+    startWhenReady();
     return;
   }
 
@@ -57,7 +79,7 @@
     function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          start();
+          startWhenReady();
           observer.disconnect();
         }
       });

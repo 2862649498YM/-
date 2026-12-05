@@ -44,9 +44,11 @@
 
     copy(text).then(function (ok) {
       btn.textContent = window.I18n.t(ok ? "dev.copied" : "dev.copy");
+      btn.classList.toggle("is-copied", ok);
       if (resetTimer) clearTimeout(resetTimer);
       resetTimer = setTimeout(function () {
         btn.textContent = window.I18n.t("dev.copy");
+        btn.classList.remove("is-copied");
       }, 1600);
     });
   });

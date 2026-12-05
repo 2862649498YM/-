@@ -16,6 +16,8 @@
   var mode = "login";
   var busy = false;
   var lastFocus = null;
+  var clearArmed = false;
+  var clearTimer = null;
 
   function t(key) {
     return window.I18n && window.I18n.t ? window.I18n.t(key) : "";
@@ -28,7 +30,7 @@
     host.hidden = true;
     host.innerHTML =
       '<div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">' +
-      '  <button type="button" class="auth-modal__close" data-auth-close aria-label="Close">' +
+      '  <button type="button" class="auth-modal__close" data-auth-close aria-label="Close" data-i18n-aria="a11y.close">' +
       '    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
       "  </button>" +
       '  <div class="auth-panel" data-auth-view="form">' +
@@ -46,7 +48,7 @@
       "      </label>" +
       '      <label class="auth-field">' +
       '        <span class="auth-field__label" data-i18n="auth.email"></span>' +
-      '        <input type="email" id="authEmail" autocomplete="username" spellcheck="false" required />' +
+      '        <input type="email" id="authEmail" autocomplete="username" maxlength="254" inputmode="email" autocapitalize="none" spellcheck="false" required />' +
       "      </label>" +
       '      <label class="auth-field">' +
       '        <span class="auth-field__label" data-i18n="auth.password"></span>' +
@@ -78,6 +80,10 @@
       "    </dl>" +
       '    <button type="button" class="btn btn--ghost auth-submit" data-auth-logout data-i18n="auth.signOut"></button>' +
       "  </div>" +
+      '  <div class="auth-foot">' +
+      '    <button type="button" class="auth-clear" data-auth-clear data-i18n="auth.clearData"></button>' +
+      '    <p class="auth-foot__hint" data-auth-clear-hint data-i18n="auth.clearHint" aria-live="polite"></p>' +
+      "  </div>" +
       "</div>";
     document.body.appendChild(host);
     return host;
@@ -89,6 +95,7 @@
     el.formPanel = host.querySelector('[data-auth-view="form"]');
     el.accountPanel = host.querySelector('[data-auth-view="account"]');
     el.form = host.querySelector("#authForm");
+    el.title = host.querySelector("#authTitle");
     el.name = host.querySelector("#authName");
     el.email = host.querySelector("#authEmail");
     el.pw = host.querySelector("#authPassword");
@@ -102,6 +109,8 @@
     el.userMail = host.querySelector("#authUserMail");
     el.userId = host.querySelector("#authUserId");
     el.userSince = host.querySelector("#authUserSince");
+    el.clear = host.querySelector("[data-auth-clear]");
+    el.clearHint = host.querySelector("[data-auth-clear-hint]");
     el.trigger = document.getElementById("authTrigger");
   }
 
@@ -113,6 +122,52 @@
     }
     el.error.textContent = msg;
     el.error.hidden = false;
+  }
+
+  function resetClear() {
+    clearArmed = false;
+    if (clearTimer) {
+      window.clearTimeout(clearTimer);
+      clearTimer = null;
+    }
+    if (el.clear) {
+      el.clear.disabled = false;
+      el.clear.classList.remove("is-armed");
+      el.clear.textContent = t("auth.clearData");
+    }
+    if (el.clearHint) el.clearHint.textContent = t("auth.clearHint");
+  }
+
+  function onClear() {
+    if (!el.clear || el.clear.disabled) return;
+
+    if (!window.SecurityCleanup) {
+      setError(t("auth.errUnknown"));
+      return;
+    }
+
+    if (!clearArmed) {
+      clearArmed = true;
+      el.clear.classList.add("is-armed");
+      el.clear.textContent = t("auth.clearConfirmBtn");
+      if (el.clearHint) el.clearHint.textContent = t("auth.clearConfirm");
+      clearTimer = window.setTimeout(resetClear, 5000);
+      return;
+    }
+
+    if (clearTimer) {
+      window.clearTimeout(clearTimer);
+      clearTimer = null;
+    }
+    el.clear.disabled = true;
+    el.clear.textContent = t("auth.clearing");
+    if (el.clearHint) el.clearHint.textContent = t("auth.cleared");
+
+    window.SecurityCleanup.clearAll().catch(function () {
+      setError(t("auth.errUnknown"));
+      el.clear.disabled = false;
+      resetClear();
+    });
   }
 
   function setBusy(on) {
@@ -135,6 +190,9 @@
     });
     el.pw.setAttribute("autocomplete", next === "register" ? "new-password" : "current-password");
     el.submit.textContent = t(next === "register" ? "auth.submitRegister" : "auth.submitLogin");
+    if (el.title) {
+      el.title.textContent = t(next === "register" ? "auth.titleRegister" : "auth.title");
+    }
     el.overlay.setAttribute("data-mode", next);
   }
 
@@ -169,14 +227,25 @@
 
   function open() {
     lastFocus = document.activeElement;
+    if (window.Nav && window.Nav.closeDrawer) window.Nav.closeDrawer();
     setMode("login");
     el.form.reset();
+    resetClear();
+
+    var signedIn = !!window.Auth.current();
     renderAccount(window.Auth.current());
-    if (!window.Auth.current()) el.email.focus();
     el.overlay.hidden = false;
     document.documentElement.classList.add("is-auth-open");
     requestAnimationFrame(function () {
       el.overlay.classList.add("is-open");
+      /* Focus after the panel is visible; focusing a hidden input silently
+         fails and leaves keyboard users stranded on the header. */
+      if (!signedIn) {
+        el.email.focus();
+      } else {
+        var close = el.modal.querySelector("[data-auth-close]");
+        if (close) close.focus();
+      }
     });
   }
 
@@ -184,10 +253,11 @@
     el.overlay.classList.remove("is-open");
     document.documentElement.classList.remove("is-auth-open");
     setError("");
+    resetClear();
     setTimeout(function () {
       el.overlay.hidden = true;
       if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }, 200);
+    }, 300);
   }
 
   function isOpen() {
@@ -283,6 +353,8 @@
       window.Auth.logout();
     });
 
+    if (el.clear) el.clear.addEventListener("click", onClear);
+
     window.Auth.onChange(function (user) {
       renderTrigger(user);
       if (isOpen()) renderAccount(user);
@@ -290,6 +362,7 @@
     });
 
     document.addEventListener("langchange", function () {
+      resetClear();
       setMode(mode);
       renderTrigger(window.Auth.current());
       renderAccount(window.Auth.current());
@@ -297,11 +370,14 @@
     });
   }
 
-  /* 弹层由脚本注入，比 I18n.init 早/晚执行都可能，这里先自己翻一遍静态文案 */
+  /* 弹层由脚本注入，比 I18n.init 早/晚执行都可能，这里先自己翻一遍静态文案。
+     文案走 I18n.richText 白名单转义，不直接把字典串塞进 innerHTML。 */
   function syncStaticText() {
     Array.prototype.forEach.call(el.overlay.querySelectorAll("[data-i18n]"), function (node) {
       var value = t(node.getAttribute("data-i18n"));
-      if (value != null) node.innerHTML = value;
+      if (value == null) return;
+      node.innerHTML = window.I18n && window.I18n.richText ? window.I18n.richText(value) : "";
+      if (!window.I18n || !window.I18n.richText) node.textContent = value;
     });
   }
 

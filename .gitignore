@@ -7,3 +7,4 @@ Project-Wide-Rule-01.md
 Thumbs.db
 *.log
 deploy.sh
+.trae-html-share-packages/

@@ -1,111 +1,226 @@
-/* 设计变量：颜色、字号阶梯、间距、圆角、缓动。
-   深浅两套主题只改颜色，尺寸与节奏共用，避免两套样式各写一遍。 */
+/* ==========================================================================
+   Trust Cote · Design tokens (single source of truth)
+   Direction: "Signal" — instrument-grade enterprise interface.
+   Ink surfaces, ivory type, one live signal accent (lime) plus two data accents.
+   No component may declare a raw colour, radius, duration or font stack.
+   ========================================================================== */
 
 :root {
-  /* 字体：Inter Tight 走标题与正文，JetBrains Mono 走标签、代码、数字 */
-  --font-sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  /* ---------- Type families ---------- */
+  --font-sans: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Bricolage Grotesque", "Manrope", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  --font-serif: "Instrument Serif", "Songti SC", "Noto Serif SC", Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  /* 字号阶梯 */
-  --text-xs: 0.6875rem;
-  --text-sm: 0.8125rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: clamp(1.25rem, 1.05rem + 0.7vw, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.15rem + 1.4vw, 2rem);
-  --text-3xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
-  --text-4xl: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+  /* ---------- Fluid type scale ---------- */
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+  --fs-lg: clamp(1.125rem, 1.04rem + 0.36vw, 1.3125rem);
+  --fs-xl: clamp(1.3rem, 1.12rem + 0.72vw, 1.625rem);
+  --fs-2xl: clamp(1.55rem, 1.24rem + 1.24vw, 2.25rem);
+  --fs-3xl: clamp(2rem, 1.42rem + 2.1vw, 3.25rem);
+  --fs-4xl: clamp(2.4rem, 1.5rem + 3.4vw, 4.25rem);
+  --fs-display: clamp(2.7rem, 1.32rem + 5.1vw, 6rem);
 
-  /* 间距（4px 基准） */
+  /* ---------- Spacing (4px base) ---------- */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
   --sp-4: 16px;
-  --sp-5: 24px;
-  --sp-6: 32px;
-  --sp-7: 48px;
-  --sp-8: 64px;
-  --sp-9: 96px;
-  --sp-10: 128px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 48px;
+  --sp-10: 64px;
+  --sp-11: 80px;
+  --sp-12: 96px;
+  --sp-13: 128px;
 
-  /* 圆角 */
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 16px;
-  --r-xl: 24px;
+  /* ---------- Radii ---------- */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-2xl: 36px;
   --r-pill: 999px;
 
-  /* 动效：统一用这两条曲线，别在组件里另造 */
+  /* ---------- Motion ---------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0.05, 0.36, 1);
-  --dur-1: 140ms;
-  --dur-2: 240ms;
-  --dur-3: 480ms;
-  --dur-4: 800ms;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-1: 160ms;
+  --dur-2: 280ms;
+  --dur-3: 520ms;
+  --dur-4: 820ms;
+  --dur-5: 1200ms;
 
-  /* 布局 */
-  --container: 1240px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --header-h: 68px;
-  --sec-y: clamp(64px, 9vw, 128px);
+  /* ---------- Layout ---------- */
+  --container: 1280px;
+  --container-wide: 1440px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --header-h: 76px;
+  --sec-y: clamp(80px, 9vw, 144px);
+  --rail-w: 300px;
 
+  /* ---------- Layers ---------- */
+  --z-base: 1;
   --z-header: 100;
   --z-drawer: 200;
+  --z-overlay: 400;
+  --z-splash: 1000;
 }
 
-/* 深色：品牌底，接近纯黑，靠 1px 描边和亮度分层 */
+/* ==========================================================================
+   Dark — default. Ink + ivory + signal lime.
+   ========================================================================== */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #060708;
-  --bg-soft: #0a0b0d;
-  --surface: #0e1014;
-  --surface-2: #14171c;
-  --surface-3: #1b1f25;
-  --line: rgba(255, 255, 255, 0.12);
-  --line-soft: rgba(255, 255, 255, 0.06);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --text: #f4f5f7;
-  --text-2: #a7adb7;
-  --text-3: #7c838e;
-  --accent: #86e8ff;
-  --accent-ink: #04161c;
-  --accent-soft: rgba(134, 232, 255, 0.12);
-  --accent-line: rgba(134, 232, 255, 0.42);
-  --glow: rgba(134, 232, 255, 0.16);
-  --glow-2: rgba(80, 96, 255, 0.14);
-  --shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.55);
-  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.35);
-  --header-bg: rgba(6, 7, 8, 0.72);
-  --btn-primary-bg: #f4f5f7;
-  --btn-primary-ink: #08090b;
-  --btn-primary-bg-hover: #ffffff;
+
+  --bg: #06080b;
+  --bg-soft: #090c11;
+  --bg-elev: #0b0f15;
+  --surface: #0d1117;
+  --surface-2: #12171f;
+  --surface-3: #1a212b;
+
+  --line: rgba(236, 240, 232, 0.13);
+  --line-soft: rgba(236, 240, 232, 0.065);
+  --line-strong: rgba(236, 240, 232, 0.27);
+
+  --text: #f2f0e8;
+  --text-2: #a8ada7;
+  --text-3: #767d79;
+  --text-invert: #0a0d07;
+
+  --accent: #c9f56a;
+  --accent-strong: #ddff96;
+  --accent-ink: #0b1004;
+  --accent-soft: rgba(201, 245, 106, 0.075);
+  --accent-line: rgba(201, 245, 106, 0.3);
+  --accent-glow: rgba(201, 245, 106, 0.16);
+
+  --aqua: #7fe6d4;
+  --aqua-soft: rgba(127, 230, 212, 0.08);
+  --aqua-line: rgba(127, 230, 212, 0.28);
+  --violet: #aab8ff;
+  --violet-soft: rgba(170, 184, 255, 0.08);
+  --violet-line: rgba(170, 184, 255, 0.28);
+
+  --danger: #ff8a8a;
+  --danger-soft: rgba(255, 138, 138, 0.09);
+  --danger-line: rgba(255, 138, 138, 0.35);
+
+  --glass: rgba(10, 13, 18, 0.66);
+  --glass-strong: rgba(9, 12, 17, 0.9);
+  --glass-hi: rgba(255, 255, 255, 0.045);
+  --header-bg: rgba(6, 8, 11, 0.74);
+
+  --grad-line: linear-gradient(90deg, transparent, rgba(236, 240, 232, 0.34), transparent);
+  --grad-card: linear-gradient(165deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 46%, rgba(255, 255, 255, 0) 100%);
+  --grad-signal: linear-gradient(100deg, #c9f56a 0%, #7fe6d4 52%, #aab8ff 100%);
+  --grad-text: linear-gradient(100deg, #f2f0e8 0%, #f2f0e8 42%, #c9f56a 78%, #7fe6d4 100%);
+
+  --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 18px 50px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 34px 90px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 0 1px rgba(201, 245, 106, 0.16), 0 22px 70px rgba(201, 245, 106, 0.09);
+
+  --btn-primary-bg: #c9f56a;
+  --btn-primary-ink: #0b1004;
+
+  --photo-filter: grayscale(1) contrast(1.04) brightness(0.78);
+  --photo-card-filter: grayscale(0.92) contrast(1.05) brightness(0.82);
+  --scrim: rgba(6, 8, 11, 0.72);
+  --scrim-2: rgba(6, 8, 11, 0.96);
+
+  --code-text: #d7d5cc;
+  --code-key: #c9f56a;
+  --code-str: #7fe6d4;
+  --code-fn: #aab8ff;
+  --code-comment: #6d746f;
+
+  --grid-line: rgba(236, 240, 232, 0.055);
+  --spot: rgba(201, 245, 106, 0.12);
+  --focus-ring: rgba(201, 245, 106, 0.55);
 }
 
-/* 浅色：暖白底 + 深墨字，强调色压暗到 AA 以上 */
+/* ==========================================================================
+   Light — warm paper, ink type, olive signal.
+   ========================================================================== */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f7f7f5;
-  --bg-soft: #f1f1ee;
-  --surface: #ffffff;
-  --surface-2: #fbfbf9;
-  --surface-3: #f2f2ef;
-  --line: rgba(10, 11, 13, 0.14);
-  --line-soft: rgba(10, 11, 13, 0.08);
-  --line-strong: rgba(10, 11, 13, 0.28);
-  --text: #0a0b0d;
-  --text-2: #52575e;
-  --text-3: #646a72;
-  --accent: #0a6e82;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(10, 110, 130, 0.08);
-  --accent-line: rgba(10, 110, 130, 0.35);
-  --glow: rgba(10, 110, 130, 0.1);
-  --glow-2: rgba(60, 80, 200, 0.08);
-  --shadow-lg: 0 24px 60px rgba(12, 14, 18, 0.1);
-  --shadow-sm: 0 6px 18px rgba(12, 14, 18, 0.07);
-  --header-bg: rgba(247, 247, 245, 0.78);
-  --btn-primary-bg: #0a0b0d;
-  --btn-primary-ink: #f7f7f5;
-  --btn-primary-bg-hover: #22262c;
+
+  --bg: #f3f0e7;
+  --bg-soft: #ebe7dc;
+  --bg-elev: #f8f5ed;
+  --surface: #fffdf8;
+  --surface-2: #f8f5ed;
+  --surface-3: #eae6da;
+
+  --line: rgba(18, 22, 14, 0.14);
+  --line-soft: rgba(18, 22, 14, 0.07);
+  --line-strong: rgba(18, 22, 14, 0.28);
+
+  --text: #11140e;
+  --text-2: #4b5046;
+  --text-3: #686e63;
+  --text-invert: #f7f5ed;
+
+  --accent: #3d5a00;
+  --accent-strong: #2c4300;
+  --accent-ink: #fbfaf4;
+  --accent-soft: rgba(61, 90, 0, 0.075);
+  --accent-line: rgba(61, 90, 0, 0.28);
+  --accent-glow: rgba(61, 90, 0, 0.1);
+
+  --aqua: #0b6258;
+  --aqua-soft: rgba(11, 98, 88, 0.07);
+  --aqua-line: rgba(11, 98, 88, 0.26);
+  --violet: #3d4ba5;
+  --violet-soft: rgba(61, 75, 165, 0.07);
+  --violet-line: rgba(61, 75, 165, 0.24);
+
+  --danger: #a32525;
+  --danger-soft: rgba(163, 37, 37, 0.07);
+  --danger-line: rgba(163, 37, 37, 0.28);
+
+  --glass: rgba(255, 253, 248, 0.68);
+  --glass-strong: rgba(255, 253, 248, 0.94);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --header-bg: rgba(243, 240, 231, 0.78);
+
+  --grad-line: linear-gradient(90deg, transparent, rgba(18, 22, 14, 0.3), transparent);
+  --grad-card: linear-gradient(165deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.35) 46%, rgba(255, 255, 255, 0));
+  --grad-signal: linear-gradient(100deg, #3d5a00 0%, #0b6258 52%, #3d4ba5 100%);
+  --grad-text: linear-gradient(100deg, #11140e 0%, #11140e 46%, #3d5a00 80%, #0b6258 100%);
+
+  --shadow-sm: 0 8px 24px rgba(18, 22, 14, 0.07);
+  --shadow-md: 0 16px 42px rgba(18, 22, 14, 0.1);
+  --shadow-lg: 0 30px 80px rgba(18, 22, 14, 0.14);
+  --shadow-glow: 0 0 0 1px rgba(61, 90, 0, 0.14), 0 18px 60px rgba(61, 90, 0, 0.08);
+
+  --btn-primary-bg: #11140e;
+  --btn-primary-ink: #f7f5ed;
+
+  --photo-filter: grayscale(0.24) sepia(0.06) contrast(0.98) brightness(1.02);
+  --photo-card-filter: grayscale(0.18) sepia(0.05) contrast(0.98) brightness(1.03);
+  --scrim: rgba(243, 240, 231, 0.72);
+  --scrim-2: rgba(243, 240, 231, 0.95);
+
+  --code-text: #2e322a;
+  --code-key: #3d5a00;
+  --code-str: #0b6258;
+  --code-fn: #3d4ba5;
+  --code-comment: #7a8074;
+
+  --grid-line: rgba(18, 22, 14, 0.055);
+  --spot: rgba(61, 90, 0, 0.09);
+  --focus-ring: rgba(61, 90, 0, 0.5);
 }

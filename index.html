@@ -1,4 +1,16 @@
 <!DOCTYPE html>
+<!--
+  Typography: Bricolage Grotesque, Instrument Serif, Manrope, JetBrains Mono (Google Fonts).
+  Icons: Lucide v0.460.0 (ISC) — https://lucide.dev/ · Feather-derived icons (MIT).
+
+  ISC License — Copyright (c) 2026 Lucide Icons and Contributors
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES.
+
+  MIT License — Copyright (c) 2013-present Cole Bemis (Feather)
+-->
 <html lang="en" data-theme="dark" data-lang="en">
 
 <head>
@@ -7,59 +19,85 @@
   <title>Trust Cote — Enterprise Agent Platform</title>
   <meta name="description"
     content="Trust Cote is the enterprise platform for building, orchestrating and auditing AI agents — model-agnostic, privately deployable, with a signed ledger for every run." />
-  <meta name="theme-color" content="#060708" />
+  <meta name="theme-color" content="#06080b" />
+  <meta name="color-scheme" content="dark light" />
   <meta property="og:title" content="Trust Cote — Enterprise Agent Platform" />
   <meta property="og:description" content="Agents that do real work. And prove it." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/logo-tc.jpg" />
+  <meta property="og:image" content="assets/img/hero-runtime.jpg" />
 
-  <!-- 安全策略：脚本只允许同源，外链只放行 Google Fonts 的样式与字体文件。
-       style 放开 inline 是因为页面用 style="--d:120ms" 传动画延迟，风险低于脚本。
-       frame-ancestors 在 meta 里无效，靠 js/boot.js 兜底。 -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'" />
+  <!-- Security: scripts and images are same-origin; only Google Fonts styles/fonts
+       are allowed cross-origin. All photographs are stored under assets/img. -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="assets/img/hero-runtime.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/footer.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/hero.css" />
   <link rel="stylesheet" href="css/trace.css" />
   <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/proof.css" />
+  <link rel="stylesheet" href="css/vendors.css" />
+  <link rel="stylesheet" href="css/splash.css" />
   <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/protect.css" />
 
+  <script src="js/security-cleanup.js"></script>
   <script src="js/theme.boot.js"></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
 
-  <!-- ============ 头部 ============ -->
+  <!-- Brand frame: once per session, click / Esc / any key to skip. -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__inner">
+      <span class="splash__mark"><img src="assets/logo-tc.jpg" alt="" width="56" height="56" /></span>
+      <p class="splash__kicker">信核 · TRUST COTE</p>
+      <p class="splash__slogan" data-i18n="splash.slogan">至境之地必有我们一席</p>
+      <span class="splash__rule" aria-hidden="true"></span>
+      <p class="splash__sub" data-i18n="splash.sub">企业级智能体平台</p>
+      <p class="splash__hint" data-i18n="splash.hint">点击任意位置跳过</p>
+    </div>
+  </div>
+
+  <!-- ============ Header ============ -->
   <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
     <div class="wrap site-header__inner">
       <a class="brand" href="#top" aria-label="Trust Cote">
-        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo-tc.jpg" alt="" width="38" height="38" />
+        </span>
         <span class="brand__text">
           <span class="brand__cn">信核</span>
           <span class="brand__en">TRUST COTE</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a class="site-nav__link" href="#platform" data-i18n="nav.platform">Platform</a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary" data-i18n-aria="a11y.primaryNav">
+        <span class="site-nav__indicator" id="navIndicator" aria-hidden="true"></span>
+        <a class="site-nav__link is-active" href="#platform" data-i18n="nav.platform">Platform</a>
         <a class="site-nav__link" href="#solutions" data-i18n="nav.solutions">Solutions</a>
+        <a class="site-nav__link" href="#ecosystem" data-i18n="nav.ecosystem">Ecosystem</a>
         <a class="site-nav__link" href="#developers" data-i18n="nav.developers">Developers</a>
         <a class="site-nav__link" href="#trust" data-i18n="nav.trust">Trust</a>
       </nav>
 
       <div class="site-header__actions">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="a11y.lang">
           <button type="button" class="lang-switch__btn is-active" data-lang-target="en"
             aria-pressed="true">EN</button>
           <button type="button" class="lang-switch__btn" data-lang-target="zh" aria-pressed="false"
@@ -91,114 +129,131 @@
           aria-controls="drawer" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
             aria-hidden="true">
-            <path d="M4 8h16M4 16h16" />
+            <path d="M4 8h16" />
+            <path d="M4 16h16" />
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 移动端抽屉 -->
-  <div class="drawer" id="drawer">
+  <!-- Mobile drawer -->
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" data-i18n-aria="a11y.mobileNav">
+    <p class="drawer__eyebrow" data-i18n="nav.menu">Menu</p>
     <nav class="drawer__list" aria-label="Mobile">
-      <a class="drawer__link" href="#platform"><span data-i18n="nav.platform">Platform</span><span>01</span></a>
-      <a class="drawer__link" href="#solutions"><span data-i18n="nav.solutions">Solutions</span><span>02</span></a>
-      <a class="drawer__link" href="#developers"><span data-i18n="nav.developers">Developers</span><span>03</span></a>
-      <a class="drawer__link" href="#trust"><span data-i18n="nav.trust">Trust</span><span>04</span></a>
+      <a class="drawer__link" href="#platform" data-i="0"><span data-i18n="nav.platform">Platform</span><span>01</span></a>
+      <a class="drawer__link" href="#solutions" data-i="1"><span data-i18n="nav.solutions">Solutions</span><span>02</span></a>
+      <a class="drawer__link" href="#ecosystem" data-i="2"><span data-i18n="nav.ecosystem">Ecosystem</span><span>03</span></a>
+      <a class="drawer__link" href="#developers" data-i="3"><span data-i18n="nav.developers">Developers</span><span>04</span></a>
+      <a class="drawer__link" href="#trust" data-i="4"><span data-i18n="nav.trust">Trust</span><span>05</span></a>
     </nav>
-    <a class="btn btn--primary" href="#contact" data-i18n="nav.demo">Book a demo</a>
+    <div class="drawer__foot">
+      <a class="btn btn--primary" href="#contact" data-i18n="nav.demo">Book a demo</a>
+      <a class="drawer__mail" href="mailto:trustcote@foxmail.com">trustcote@foxmail.com</a>
+    </div>
   </div>
 
   <main id="main">
-    <!-- ============ 首屏 ============ -->
+    <!-- ============ Hero ============ -->
     <section class="hero" id="top">
-      <div class="hero__backdrop" aria-hidden="true">
+      <div class="hero__bg" aria-hidden="true">
+        <img class="hero__photo" src="assets/img/hero-runtime.jpg" alt="" width="1600" height="900"
+          data-parallax="0.12" data-scale="1.14" fetchpriority="high" decoding="async" />
+        <span class="hero__aurora hero__aurora--a"></span>
+        <span class="hero__aurora hero__aurora--b"></span>
         <span class="hero__grid"></span>
-        <span class="hero__glow"></span>
-        <span class="hero__glow hero__glow--b"></span>
+        <span class="hero__beam"></span>
+        <span class="hero__scrim"></span>
       </div>
 
       <div class="wrap hero__inner">
-        <div class="hero__copy reveal">
-          <p class="eyebrow">
-            <span class="eyebrow__dot"></span>
+        <div class="hero__copy">
+          <p class="eyebrow reveal">
+            <span class="status-dot" aria-hidden="true"></span>
             <span data-i18n="hero.eyebrow">Enterprise agent platform</span>
+            <span class="eyebrow__rule" aria-hidden="true"></span>
+            <span class="eyebrow__meta">RUNTIME 2.6</span>
           </p>
-          <h1 class="hero__title" data-i18n="hero.title">Agents that do real work.<br /><em>And prove it.</em></h1>
-          <p class="hero__lead" data-i18n="hero.lead">
-            Trust Cote is the runtime, knowledge and audit layer for enterprise AI agents. Connect your systems,
-            ground every answer in your own data, and ship agents your risk team will actually sign off on.
+          <h1 class="hero__title reveal" data-d="1" data-split data-i18n="hero.title">Agents that do real work.<br /><em>And prove it.</em></h1>
+          <p class="hero__lead reveal" data-d="2" data-i18n="hero.lead">
+            Trust Cote gives enterprise agents a runtime, a knowledge layer and an audit trail. Connect your systems,
+            ground every answer in your own data, and ship agents your risk team will sign off on.
           </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#contact">
+          <div class="hero__actions reveal" data-d="3">
+            <a class="btn btn--primary" href="#contact" data-magnetic>
               <span data-i18n="hero.cta1">Book a demo</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 12h15M13 6l6 6-6 6" />
               </svg>
             </a>
             <a class="btn btn--ghost" href="#platform" data-i18n="hero.cta2">Explore the platform</a>
           </div>
-          <ul class="hero__meta">
+          <ul class="hero__meta reveal" data-d="4">
             <li data-i18n="hero.m1">Model-agnostic</li>
-            <li data-i18n="hero.m2">Private or hybrid deploy</li>
-            <li data-i18n="hero.m3">Every run audited</li>
+            <li data-i18n="hero.m2">Private, hybrid or air-gapped</li>
+            <li data-i18n="hero.m3">Every run signed and replayable</li>
           </ul>
         </div>
 
-        <aside class="trace reveal" style="--d: 120ms" aria-label="Example agent run">
-          <div class="trace__head">
-            <span class="trace__live"><i></i><span data-i18n="trace.live">Live run</span></span>
-            <span class="trace__id" data-i18n="trace.id">renewal-brief</span>
-            <span class="trace__time" data-i18n="trace.time">1.8s</span>
-          </div>
-          <p class="trace__goal">
-            <b data-i18n="trace.goalLabel">goal</b>
-            <span data-i18n="trace.goal">Summarise renewal risk for ACME, Q1</span>
-          </p>
-          <ol class="trace__steps">
-            <li class="trace__step">
-              <span class="trace__dot"></span>
-              <span class="trace__key" data-i18n="trace.plan">plan</span>
-              <span class="trace__meta" data-i18n="trace.planMeta">3 steps · planner</span>
-            </li>
-            <li class="trace__step">
-              <span class="trace__dot"></span>
-              <span class="trace__key" data-i18n="trace.retrieve">retrieve</span>
-              <span class="trace__meta" data-i18n="trace.retrieveMeta">orders · usage · tickets</span>
-            </li>
-            <li class="trace__step">
-              <span class="trace__dot"></span>
-              <span class="trace__key" data-i18n="trace.tool">tool</span>
-              <span class="trace__meta" data-i18n="trace.toolMeta">query_orders()</span>
-            </li>
-            <li class="trace__step">
-              <span class="trace__dot"></span>
-              <span class="trace__key" data-i18n="trace.reason">reason</span>
-              <span class="trace__meta" data-i18n="trace.reasonMeta">deepseek-v3 · 1,204 tok</span>
-            </li>
-            <li class="trace__step">
-              <span class="trace__dot"></span>
-              <span class="trace__key" data-i18n="trace.policy">policy</span>
-              <span class="trace__meta" data-i18n="trace.policyMeta">finance.yaml · passed</span>
-            </li>
-            <li class="trace__step">
-              <span class="trace__dot"></span>
-              <span class="trace__key" data-i18n="trace.ledger">ledger</span>
-              <span class="trace__meta" data-i18n="trace.ledgerMeta">signed · sha256:9f3c</span>
-            </li>
-          </ol>
-          <div class="trace__bar"><span class="trace__bar-fill" id="traceBar"></span></div>
-          <div class="trace__foot">
-            <span data-i18n="trace.footL">6 steps · 3 tools</span>
-            <span data-i18n="trace.footR">0 policy hits</span>
-          </div>
-        </aside>
+        <div class="hero__visual reveal" data-d="2">
+          <div class="hero__orbit" aria-hidden="true"></div>
+
+          <aside class="trace" data-tilt aria-label="Example agent run" data-i18n-aria="a11y.trace">
+            <div class="trace__head">
+              <span class="trace__live"><span data-i18n="trace.live">Live run</span></span>
+              <span class="trace__id" data-i18n="trace.id">renewal-brief</span>
+              <span class="trace__time" data-i18n="trace.time">1.8s</span>
+            </div>
+            <p class="trace__goal">
+              <b data-i18n="trace.goalLabel">goal</b>
+              <span data-i18n="trace.goal">Summarise renewal risk for ACME, Q1</span>
+            </p>
+            <ol class="trace__steps">
+              <li class="trace__step">
+                <span class="trace__dot"></span>
+                <span class="trace__key" data-i18n="trace.plan">plan</span>
+                <span class="trace__meta" data-i18n="trace.planMeta">3 steps · planner</span>
+              </li>
+              <li class="trace__step">
+                <span class="trace__dot"></span>
+                <span class="trace__key" data-i18n="trace.retrieve">retrieve</span>
+                <span class="trace__meta" data-i18n="trace.retrieveMeta">orders · usage · tickets</span>
+              </li>
+              <li class="trace__step">
+                <span class="trace__dot"></span>
+                <span class="trace__key" data-i18n="trace.tool">tool</span>
+                <span class="trace__meta" data-i18n="trace.toolMeta">query_orders()</span>
+              </li>
+              <li class="trace__step">
+                <span class="trace__dot"></span>
+                <span class="trace__key" data-i18n="trace.reason">reason</span>
+                <span class="trace__meta" data-i18n="trace.reasonMeta">deepseek-v3 · 1,204 tok</span>
+              </li>
+              <li class="trace__step">
+                <span class="trace__dot"></span>
+                <span class="trace__key" data-i18n="trace.policy">policy</span>
+                <span class="trace__meta" data-i18n="trace.policyMeta">finance.yaml · passed</span>
+              </li>
+              <li class="trace__step">
+                <span class="trace__dot"></span>
+                <span class="trace__key" data-i18n="trace.ledger">ledger</span>
+                <span class="trace__meta" data-i18n="trace.ledgerMeta">signed · sha256:9f3c</span>
+              </li>
+            </ol>
+            <div class="trace__bar"><span class="trace__bar-fill" id="traceBar"></span></div>
+            <div class="trace__foot">
+              <span data-i18n="trace.footL">6 steps · 3 tools</span>
+              <span data-i18n="trace.footR">0 policy hits</span>
+            </div>
+          </aside>
+        </div>
       </div>
 
       <div class="wrap models">
         <p class="models__label" data-i18n="models.label">Runs the models you already trust</p>
-        <ul class="models__list" aria-label="Supported model providers">
+        <ul class="models__list" aria-label="Supported model providers" data-i18n-aria="a11y.models">
           <li>DeepSeek</li>
           <li>Qwen</li>
           <li>GLM</li>
@@ -207,49 +262,87 @@
           <li>Llama</li>
         </ul>
         <p class="models__note" data-i18n="models.note">
-          Swap providers behind one interface. Run the eval suite before you switch — DeepSeek, Qwen, GLM, GPT,
-          Claude, Llama.
+          Switch providers behind one interface — and run the eval suite before you do. Supports DeepSeek, Qwen, GLM,
+          GPT, Claude and Llama.
         </p>
       </div>
     </section>
 
-    <!-- ============ 平台 ============ -->
+    <!-- ============ Platform ============ -->
     <section class="sec" id="platform">
       <div class="wrap">
         <header class="sec__head reveal">
-          <p class="sec__label" data-i18n="platform.label">01 — Platform</p>
-          <h2 class="sec__title" data-i18n="platform.title">One runtime for the whole agent lifecycle.</h2>
+          <div class="sec__head-main">
+            <p class="sec__label" data-i18n="platform.label">01 — Platform</p>
+            <h2 class="sec__title" data-i18n="platform.title">One runtime for the whole agent lifecycle.</h2>
+          </div>
           <p class="sec__lead" data-i18n="platform.lead">
-            Most agent pilots die somewhere between prototype and production. Trust Cote closes that gap with
-            three layers that ship together.
+            Most agent pilots stall between prototype and production. Three layers that ship together close that gap.
           </p>
         </header>
 
         <ol class="steps">
-          <li class="step reveal">
-            <span class="step__no">01</span>
+          <li class="step reveal" data-spotlight>
+            <span class="step__ghost" aria-hidden="true">01</span>
+            <div class="step__top">
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+                  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+                  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+                </svg>
+              </span>
+              <span class="step__no">01</span>
+            </div>
             <h3 class="step__title" data-i18n="platform.s1t">Build</h3>
             <p class="step__body" data-i18n="platform.s1b">
-              Compose agents from tools, skills and policy. Version prompts, tools and models like code, with eval
-              gates that block a release before it regresses.
+              Compose agents from tools, skills and policy. Version prompts, tools and models like code; eval gates
+              block any release that regresses.
             </p>
             <p class="step__meta" data-i18n="platform.s1m">studio · versioning · evals</p>
           </li>
-          <li class="step reveal" style="--d: 90ms">
-            <span class="step__no">02</span>
+          <li class="step reveal" data-d="1" data-spotlight>
+            <span class="step__ghost" aria-hidden="true">02</span>
+            <div class="step__top">
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="4.5" r="2.5" />
+                  <path d="m10.2 6.3-3.9 3.9" />
+                  <circle cx="4.5" cy="12" r="2.5" />
+                  <path d="M7 12h10" />
+                  <circle cx="19.5" cy="12" r="2.5" />
+                  <path d="m13.8 17.7 3.9-3.9" />
+                  <circle cx="12" cy="19.5" r="2.5" />
+                </svg>
+              </span>
+              <span class="step__no">02</span>
+            </div>
             <h3 class="step__title" data-i18n="platform.s2t">Orchestrate</h3>
             <p class="step__body" data-i18n="platform.s2b">
-              A planner routes work across models, retries what fails, and escalates to a human the moment
-              confidence drops below your threshold.
+              The planner routes work across models, retries failures and escalates to a human the moment confidence
+              falls below your threshold.
             </p>
             <p class="step__meta" data-i18n="platform.s2m">runtime · planner · hitl</p>
           </li>
-          <li class="step reveal" style="--d: 180ms">
-            <span class="step__no">03</span>
+          <li class="step reveal" data-d="2" data-spotlight>
+            <span class="step__ghost" aria-hidden="true">03</span>
+            <div class="step__top">
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="m9 15 2 2 4-4" />
+                </svg>
+              </span>
+              <span class="step__no">03</span>
+            </div>
             <h3 class="step__title" data-i18n="platform.s3t">Govern</h3>
             <p class="step__body" data-i18n="platform.s3b">
-              Inputs, tool calls, model versions and outputs are signed into an append-only ledger. Replay any run
-              and show exactly why an answer exists.
+              Inputs, tool calls, model versions and outputs are signed into an append-only ledger, so any run can be
+              replayed and any answer explained.
             </p>
             <p class="step__meta" data-i18n="platform.s3m">ledger · replay · export</p>
           </li>
@@ -257,141 +350,242 @@
       </div>
     </section>
 
-    <!-- ============ 解决方案 ============ -->
+    <!-- ============ Solutions ============ -->
     <section class="sec" id="solutions">
       <div class="wrap">
         <header class="sec__head reveal">
-          <p class="sec__label" data-i18n="sol.label">02 — Solutions</p>
-          <h2 class="sec__title" data-i18n="sol.title">Generic agents fail at the last mile.</h2>
+          <div class="sec__head-main">
+            <p class="sec__label" data-i18n="sol.label">02 — Solutions</p>
+            <h2 class="sec__title" data-i18n="sol.title">Generic agents break at the last mile.</h2>
+          </div>
           <p class="sec__lead" data-i18n="sol.lead">
-            Domain packs ship with the tools, policies and evaluations a specific industry actually needs.
+            Domain packs ship with the tools, policies and evaluations each industry actually needs.
           </p>
         </header>
 
         <div class="solutions reveal">
-          <div class="sol-tabs" role="tablist" aria-label="Industries">
-            <button type="button" class="sol-tab is-active" role="tab" id="tab-fs" aria-selected="true"
-              aria-controls="panel-fs" data-tab="fs">
-              <span class="sol-tab__no">01</span>
-              <span data-i18n="s1.tab">Financial services</span>
-            </button>
-            <button type="button" class="sol-tab" role="tab" id="tab-mf" aria-selected="false"
-              aria-controls="panel-mf" data-tab="mf" tabindex="-1">
-              <span class="sol-tab__no">02</span>
-              <span data-i18n="s2.tab">Manufacturing</span>
-            </button>
-            <button type="button" class="sol-tab" role="tab" id="tab-ps" aria-selected="false"
-              aria-controls="panel-ps" data-tab="ps" tabindex="-1">
-              <span class="sol-tab__no">03</span>
-              <span data-i18n="s3.tab">Public sector</span>
-            </button>
-            <button type="button" class="sol-tab" role="tab" id="tab-hc" aria-selected="false"
-              aria-controls="panel-hc" data-tab="hc" tabindex="-1">
-              <span class="sol-tab__no">04</span>
-              <span data-i18n="s4.tab">Healthcare</span>
-            </button>
+          <div class="sol-rail">
+            <div class="sol-tabs" role="tablist" aria-label="Industries" data-i18n-aria="a11y.industries">
+              <button type="button" class="sol-tab is-active" role="tab" id="tab-fs" aria-selected="true"
+                aria-controls="panel-fs" data-tab="fs">
+                <span class="sol-tab__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                    <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
+                  </svg>
+                </span>
+                <span class="sol-tab__label">
+                  <span class="sol-tab__no">01</span>
+                  <span data-i18n="s1.tab">Financial services</span>
+                </span>
+                <span class="sol-tab__arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="sol-tab" role="tab" id="tab-mf" aria-selected="false"
+                aria-controls="panel-mf" data-tab="mf" tabindex="-1">
+                <span class="sol-tab__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+                    <path d="M17 18h1M12 18h1M7 18h1" />
+                  </svg>
+                </span>
+                <span class="sol-tab__label">
+                  <span class="sol-tab__no">02</span>
+                  <span data-i18n="s2.tab">Manufacturing</span>
+                </span>
+                <span class="sol-tab__arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="sol-tab" role="tab" id="tab-ps" aria-selected="false"
+                aria-controls="panel-ps" data-tab="ps" tabindex="-1">
+                <span class="sol-tab__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4Z" />
+                  </svg>
+                </span>
+                <span class="sol-tab__label">
+                  <span class="sol-tab__no">03</span>
+                  <span data-i18n="s3.tab">Public sector</span>
+                </span>
+                <span class="sol-tab__arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="sol-tab" role="tab" id="tab-hc" aria-selected="false"
+                aria-controls="panel-hc" data-tab="hc" tabindex="-1">
+                <span class="sol-tab__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                    <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
+                  </svg>
+                </span>
+                <span class="sol-tab__label">
+                  <span class="sol-tab__no">04</span>
+                  <span data-i18n="s4.tab">Healthcare</span>
+                </span>
+                <span class="sol-tab__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
 
           <div class="solutions__panels">
             <div class="sol-panel is-active" id="panel-fs" role="tabpanel" aria-labelledby="tab-fs" data-panel="fs">
-              <p class="sol-panel__body" data-i18n="s1.body">
-                KYC review, claims triage and advisor copilots that read the same systems your analysts do — and
-                leave an audit trail regulators accept.
-              </p>
-              <ul class="ticks">
-                <li data-i18n="s1.b1">Cut documentation review from hours to minutes</li>
-                <li data-i18n="s1.b2">Policy checks run before the model is allowed to answer</li>
-                <li data-i18n="s1.b3">Every output traceable to source document and model version</li>
-              </ul>
-              <div class="sol-panel__stat">
-                <b data-i18n="s1.stat">63%</b>
-                <span data-i18n="s1.statLabel">less review time</span>
+              <div class="sol-panel__text">
+                <p class="sol-panel__body" data-i18n="s1.body">
+                  KYC review, claims triage and advisor copilots that read the same systems your analysts use — and
+                  leave an audit trail regulators will accept.
+                </p>
+                <ul class="ticks">
+                  <li data-i18n="s1.b1">Cut document review from hours to minutes</li>
+                  <li data-i18n="s1.b2">Policy checks run before the model answers</li>
+                  <li data-i18n="s1.b3">Every output traced to its source document and model version</li>
+                </ul>
+                <div class="sol-panel__stat">
+                  <b data-i18n="s1.stat">63%</b>
+                  <span data-i18n="s1.statLabel">less review time</span>
+                </div>
               </div>
+              <figure class="sol-panel__media" data-index="01">
+                <img src="assets/img/industry-fs.jpg" alt="" width="820" height="615" loading="lazy"
+                  decoding="async" />
+              </figure>
             </div>
 
             <div class="sol-panel" id="panel-mf" role="tabpanel" aria-labelledby="tab-mf" data-panel="mf">
-              <p class="sol-panel__body" data-i18n="s2.body">
-                Shift-handover briefs, equipment fault triage and supplier exception handling, grounded in
-                maintenance history rather than the model's memory.
-              </p>
-              <ul class="ticks">
-                <li data-i18n="s2.b1">Connect MES, EAM and quality systems in days</li>
-                <li data-i18n="s2.b2">Runs offline on the plant network</li>
-                <li data-i18n="s2.b3">Escalates to an engineer when confidence is low</li>
-              </ul>
-              <div class="sol-panel__stat">
-                <b data-i18n="s2.stat">41%</b>
-                <span data-i18n="s2.statLabel">faster fault triage</span>
+              <div class="sol-panel__text">
+                <p class="sol-panel__body" data-i18n="s2.body">
+                  Shift-handover briefs, equipment fault triage and supplier exceptions, grounded in maintenance
+                  history — not model memory.
+                </p>
+                <ul class="ticks">
+                  <li data-i18n="s2.b1">Connect MES, EAM and quality systems in days</li>
+                  <li data-i18n="s2.b2">Runs offline on the plant network</li>
+                  <li data-i18n="s2.b3">Escalates to an engineer when confidence drops</li>
+                </ul>
+                <div class="sol-panel__stat">
+                  <b data-i18n="s2.stat">41%</b>
+                  <span data-i18n="s2.statLabel">faster fault triage</span>
+                </div>
               </div>
+              <figure class="sol-panel__media" data-index="02">
+                <img src="assets/img/industry-mf.jpg" alt="" width="820" height="615" loading="lazy"
+                  decoding="async" />
+              </figure>
             </div>
 
             <div class="sol-panel" id="panel-ps" role="tabpanel" aria-labelledby="tab-ps" data-panel="ps">
-              <p class="sol-panel__body" data-i18n="s3.body">
-                Resident enquiries, document pre-screening and ticket routing, deployed on-prem with a full record
-                of what the agent said and why.
-              </p>
-              <ul class="ticks">
-                <li data-i18n="s3.b1">On-prem or classified network deployment</li>
-                <li data-i18n="s3.b2">Answers restricted to published policy documents</li>
-                <li data-i18n="s3.b3">Full transcript export for every case</li>
-              </ul>
-              <div class="sol-panel__stat">
-                <b data-i18n="s3.stat">92%</b>
-                <span data-i18n="s3.statLabel">first-contact resolution</span>
+              <div class="sol-panel__text">
+                <p class="sol-panel__body" data-i18n="s3.body">
+                  Resident enquiries, document pre-screening and ticket routing, deployed on-prem with a complete
+                  record of what the agent said and why.
+                </p>
+                <ul class="ticks">
+                  <li data-i18n="s3.b1">On-prem or classified-network deployment</li>
+                  <li data-i18n="s3.b2">Answers limited to published policy documents</li>
+                  <li data-i18n="s3.b3">Full transcript export for every case</li>
+                </ul>
+                <div class="sol-panel__stat">
+                  <b data-i18n="s3.stat">92%</b>
+                  <span data-i18n="s3.statLabel">first-contact resolution</span>
+                </div>
               </div>
+              <figure class="sol-panel__media" data-index="03">
+                <img src="assets/img/industry-ps.jpg" alt="" width="820" height="615" loading="lazy"
+                  decoding="async" />
+              </figure>
             </div>
 
             <div class="sol-panel" id="panel-hc" role="tabpanel" aria-labelledby="tab-hc" data-panel="hc">
-              <p class="sol-panel__body" data-i18n="s4.body">
-                Structured patient records, literature screening and follow-up, with PHI kept inside your own
-                environment.
-              </p>
-              <ul class="ticks">
-                <li data-i18n="s4.b1">PHI redaction at the boundary</li>
-                <li data-i18n="s4.b2">Literature screening with traceable citations</li>
-                <li data-i18n="s4.b3">Human sign-off before anything is written back</li>
-              </ul>
-              <div class="sol-panel__stat">
-                <b data-i18n="s4.stat">5×</b>
-                <span data-i18n="s4.statLabel">faster literature screening</span>
+              <div class="sol-panel__text">
+                <p class="sol-panel__body" data-i18n="s4.body">
+                  Patient-record structuring, literature screening and follow-up — with PHI kept inside your
+                  environment.
+                </p>
+                <ul class="ticks">
+                  <li data-i18n="s4.b1">PHI redacted at the boundary</li>
+                  <li data-i18n="s4.b2">Literature screening with traceable citations</li>
+                  <li data-i18n="s4.b3">Human sign-off before anything is written back</li>
+                </ul>
+                <div class="sol-panel__stat">
+                  <b data-i18n="s4.stat">5×</b>
+                  <span data-i18n="s4.statLabel">faster literature screening</span>
+                </div>
               </div>
+              <figure class="sol-panel__media" data-index="04">
+                <img src="assets/img/industry-hc.jpg" alt="" width="820" height="615" loading="lazy"
+                  decoding="async" />
+              </figure>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 指标带 ============ -->
-    <section class="facts" aria-label="Platform facts">
+    <!-- ============ Facts ============ -->
+    <section class="facts" aria-label="Platform facts" data-i18n-aria="a11y.facts">
       <div class="wrap facts__grid">
-        <div class="fact">
+        <div class="fact reveal">
+          <span class="fact__index" aria-hidden="true">F — 01</span>
           <b class="fact__value" data-count="300" data-prefix="&lt;" data-suffix="ms">&lt;300ms</b>
           <span class="fact__label" data-i18n="facts.f1">p95 retrieval latency</span>
         </div>
-        <div class="fact">
+        <div class="fact reveal" data-d="1">
+          <span class="fact__index" aria-hidden="true">F — 02</span>
           <b class="fact__value" data-count="40" data-suffix="+">40+</b>
           <span class="fact__label" data-i18n="facts.f2">prebuilt enterprise connectors</span>
         </div>
-        <div class="fact">
+        <div class="fact reveal" data-d="2">
+          <span class="fact__index" aria-hidden="true">F — 03</span>
           <b class="fact__value" data-count="100" data-suffix="%">100%</b>
           <span class="fact__label" data-i18n="facts.f3">of runs signed to the ledger</span>
         </div>
-        <div class="fact">
+        <div class="fact reveal" data-d="3">
+          <span class="fact__index" aria-hidden="true">F — 04</span>
           <b class="fact__value" data-count="0">0</b>
-          <span class="fact__label" data-i18n="facts.f4">customer data used for model training</span>
+          <span class="fact__label" data-i18n="facts.f4">datasets used to train models</span>
         </div>
       </div>
     </section>
 
-    <!-- ============ 开发者 ============ -->
+    <!-- ============ Ecosystem ============ -->
+    <section class="vendors" id="ecosystem" aria-labelledby="vendorsTitle">
+      <div class="wrap vendors__head">
+        <div>
+          <p class="sec__label" data-i18n="vendors.label">Ecosystem</p>
+          <h2 class="vendors__title" id="vendorsTitle" data-i18n="vendors.title">
+            Runs alongside the agents you already use.
+          </h2>
+          <p class="vendors__lead" data-i18n="vendors.lead">
+            Agent products from cloud, model and enterprise vendors — one runtime underneath, one ledger behind.
+          </p>
+        </div>
+        <button type="button" class="vendors__pause" aria-pressed="false" data-i18n="vendors.pause">Pause</button>
+      </div>
+
+      <div class="wrap">
+        <div class="vendors__viewport">
+          <div class="vendors__track">
+            <ul class="vendors__list"></ul>
+            <ul class="vendors__list" aria-hidden="true"></ul>
+          </div>
+        </div>
+        <p class="vendors__disclaimer" data-i18n="vendors.disclaimer"></p>
+      </div>
+    </section>
+
+    <!-- ============ Developers ============ -->
     <section class="sec" id="developers">
       <div class="wrap">
         <header class="sec__head reveal">
-          <p class="sec__label" data-i18n="dev.label">03 — Developers</p>
-          <h2 class="sec__title" data-i18n="dev.title">An SDK that stays out of the way.</h2>
+          <div class="sec__head-main">
+            <p class="sec__label" data-i18n="dev.label">03 — Developers</p>
+            <h2 class="sec__title" data-i18n="dev.title">An SDK that gets out of your way.</h2>
+          </div>
           <p class="sec__lead" data-i18n="dev.lead">
-            Define tools as functions. Point the agent at a policy file. Get back an answer plus the evidence for
-            it.
+            Define tools as functions, point the agent at a policy file, and get back an answer with the evidence
+            behind it.
           </p>
         </header>
 
@@ -400,25 +594,28 @@
             <ul class="ticks">
               <li data-i18n="dev.b1">Python and TypeScript SDKs, plus a plain REST API.</li>
               <li data-i18n="dev.b2">Typed tool schemas generated from your OpenAPI specs.</li>
-              <li data-i18n="dev.b3">Local dev server can replay production runs for debugging.</li>
+              <li data-i18n="dev.b3">A local dev server replays production runs for debugging.</li>
             </ul>
             <a class="link-arrow" href="#developers" data-i18n="dev.link">Read the quickstart</a>
           </div>
 
-          <div class="code reveal" style="--d: 90ms">
-            <div class="code__head">
-              <div class="code__tabs" role="tablist" aria-label="Code examples">
-                <button type="button" class="code__tab is-active" role="tab" aria-selected="true"
-                  data-code="python">Python</button>
-                <button type="button" class="code__tab" role="tab" aria-selected="false" data-code="ts"
-                  tabindex="-1">TypeScript</button>
-                <button type="button" class="code__tab" role="tab" aria-selected="false" data-code="curl"
-                  tabindex="-1">cURL</button>
+          <div class="dev__stage reveal" data-d="1">
+            <div class="code">
+              <div class="code__head">
+                <span class="code__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <div class="code__tabs" role="tablist" aria-label="Code examples" data-i18n-aria="a11y.code">
+                  <button type="button" class="code__tab is-active" role="tab" id="code-tab-python" aria-selected="true"
+                    aria-controls="code-python" data-code="python">Python</button>
+                  <button type="button" class="code__tab" role="tab" id="code-tab-ts" aria-selected="false"
+                    aria-controls="code-ts" data-code="ts" tabindex="-1">TypeScript</button>
+                  <button type="button" class="code__tab" role="tab" id="code-tab-curl" aria-selected="false"
+                    aria-controls="code-curl" data-code="curl" tabindex="-1">cURL</button>
+                </div>
+                <button type="button" class="code__copy" id="copyBtn" data-i18n="dev.copy"
+                  aria-live="polite">Copy</button>
               </div>
-              <button type="button" class="code__copy" id="copyBtn" data-i18n="dev.copy">Copy</button>
-            </div>
 
-            <pre class="code__pane is-active" data-code-panel="python"><code><span class="tok-k">from</span> trustcote <span class="tok-k">import</span> Agent, tool
+              <pre class="code__pane is-active" id="code-python" role="tabpanel" aria-labelledby="code-tab-python" tabindex="0" data-code-panel="python"><code><span class="tok-k">from</span> trustcote <span class="tok-k">import</span> Agent, tool
 
 <span class="tok-c"># tools are plain functions; scopes live on the decorator</span>
 <span class="tok-k">@tool</span>
@@ -437,7 +634,7 @@ run = agent.run(<span class="tok-s">"Summarise renewal risk for ACME."</span>)
 <span class="tok-f">print</span>(run.answer)
 <span class="tok-f">print</span>(run.ledger_url)              <span class="tok-c"># signed and replayable</span></code></pre>
 
-            <pre class="code__pane" data-code-panel="ts"><code><span class="tok-k">import</span> { Agent, tool } <span class="tok-k">from</span> <span class="tok-s">"@trustcote/sdk"</span>;
+              <pre class="code__pane" id="code-ts" role="tabpanel" aria-labelledby="code-tab-ts" tabindex="0" data-code-panel="ts"><code><span class="tok-k">import</span> { Agent, tool } <span class="tok-k">from</span> <span class="tok-s">"@trustcote/sdk"</span>;
 
 <span class="tok-k">const</span> queryOrders = tool({
   name: <span class="tok-s">"query_orders"</span>,
@@ -456,58 +653,91 @@ run = agent.run(<span class="tok-s">"Summarise renewal risk for ACME."</span>)
 <span class="tok-k">const</span> run = <span class="tok-k">await</span> agent.run(<span class="tok-s">"Summarise renewal risk for ACME."</span>);
 console.log(run.answer, run.ledgerUrl);</code></pre>
 
-            <pre class="code__pane" data-code-panel="curl"><code><span class="tok-c"># Same agent, plain HTTP</span>
+              <pre class="code__pane" id="code-curl" role="tabpanel" aria-labelledby="code-tab-curl" tabindex="0" data-code-panel="curl"><code><span class="tok-c"># Same agent, plain HTTP</span>
 curl https://api.trustcote.ai/v1/agents/renewal-brief/runs \
   -H <span class="tok-s">"Authorization: Bearer $TRUSTCOTE_API_KEY"</span> \
   -H <span class="tok-s">"Content-Type: application/json"</span> \
   -d <span class="tok-s">'{"input": "Summarise renewal risk for ACME."}'</span></code></pre>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ 信任 ============ -->
+    <!-- ============ Trust ============ -->
     <section class="sec" id="trust">
       <div class="wrap">
         <header class="sec__head reveal">
-          <p class="sec__label" data-i18n="trust.label">04 — Trust</p>
-          <h2 class="sec__title" data-i18n="trust.title">The boring parts, done properly.</h2>
+          <div class="sec__head-main">
+            <p class="sec__label" data-i18n="trust.label">04 — Trust</p>
+            <h2 class="sec__title" data-i18n="trust.title">The boring parts, done properly.</h2>
+          </div>
           <p class="sec__lead" data-i18n="trust.lead">
-            Enterprise agents fail on governance, not on prompts. These are defaults, not add-ons.
+            Enterprise agents fail on governance, not prompts. These controls are defaults, not add-ons.
           </p>
         </header>
 
         <div class="trust__grid reveal">
-          <article class="trust__item">
+          <article class="trust__item" data-spotlight>
+            <span class="trust__index" aria-hidden="true">T.01</span>
+            <span class="icon-tile trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
             <h3 class="trust__title" data-i18n="trust.t1t">Your data stays yours</h3>
             <p data-i18n="trust.t1b">
-              On-prem, your own VPC or air-gapped. No customer data is used for model training, ever.
+              On-prem, your own VPC or air-gapped. Customer data is never used for model training.
             </p>
           </article>
-          <article class="trust__item">
-            <h3 class="trust__title" data-i18n="trust.t2t">Permissions inherited</h3>
+          <article class="trust__item" data-spotlight>
+            <span class="trust__index" aria-hidden="true">T.02</span>
+            <span class="icon-tile trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+                <circle cx="16.5" cy="7.5" r=".6" fill="currentColor" />
+              </svg>
+            </span>
+            <h3 class="trust__title" data-i18n="trust.t2t">Permissions carry through</h3>
             <p data-i18n="trust.t2b">
-              Retrieval respects source ACLs. An agent can never surface a document the asking user couldn't open.
+              Retrieval respects source ACLs — an agent cannot surface a document the requester couldn't open.
             </p>
           </article>
-          <article class="trust__item">
+          <article class="trust__item" data-spotlight>
+            <span class="trust__index" aria-hidden="true">T.03</span>
+            <span class="icon-tile trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
             <h3 class="trust__title" data-i18n="trust.t3t">Every run is evidence</h3>
             <p data-i18n="trust.t3b">
-              An append-only ledger with model version, prompt hash, tool calls and approver. Exportable for audit.
+              An append-only ledger records model version, prompt hash, tool calls and approver, exportable for audit.
             </p>
           </article>
-          <article class="trust__item">
+          <article class="trust__item" data-spotlight>
+            <span class="trust__index" aria-hidden="true">T.04</span>
+            <span class="icon-tile trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </span>
             <h3 class="trust__title" data-i18n="trust.t4t">Swap models, keep behaviour</h3>
             <p data-i18n="trust.t4b">
-              One interface across providers. Run the eval suite before and after; ship only when nothing
-              regressed.
+              One interface across providers. Re-run the eval suite before switching; ship only when nothing
+              regresses.
             </p>
           </article>
         </div>
 
-        <p class="sec__label reveal" style="margin-top: var(--sp-7)" data-i18n="trust.chipsLabel">
-          Built for these controls
-        </p>
+        <p class="sec__label sec__label--gap reveal" data-i18n="trust.chipsLabel">Controls built in</p>
         <ul class="trust__chips reveal">
           <li class="chip" data-i18n="trust.chip1">ISO/IEC 27001</li>
           <li class="chip" data-i18n="trust.chip2">China MLPS Level 3</li>
@@ -519,34 +749,45 @@ curl https://api.trustcote.ai/v1/agents/renewal-brief/runs \
       </div>
     </section>
 
-    <!-- ============ 收尾 ============ -->
+    <!-- ============ CTA ============ -->
     <section class="cta" id="contact">
-      <div class="wrap cta__inner reveal">
-        <h2 class="cta__title" data-i18n="cta.title">Start with one agent.<br />Keep it auditable.</h2>
-        <p class="cta__body" data-i18n="cta.body">
-          One 30-minute call, one real workflow, and a working prototype on your own data — not a canned demo.
-        </p>
-        <div class="cta__actions">
-          <a class="btn btn--primary" href="mailto:trustcote@foxmail.com?subject=Demo%20request">
-            <span data-i18n="cta.b1">Book a demo</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 12h15M13 6l6 6-6 6" />
-            </svg>
-          </a>
-          <a class="btn btn--ghost" href="mailto:trustcote@foxmail.com" data-i18n="cta.b2">Email the team</a>
+      <div class="wrap">
+        <div class="cta__panel reveal">
+          <img class="cta__photo" src="assets/img/cta-global.jpg" alt="" width="1600" height="760" loading="lazy"
+            data-parallax="0.08" data-scale="1.1" decoding="async" />
+          <span class="cta__glow" aria-hidden="true"></span>
+          <div class="cta__inner">
+            <p class="sec__label cta__label" data-i18n="cta.label">Start here</p>
+            <h2 class="cta__title" data-i18n="cta.title">Start with one agent.<br />Keep it auditable.</h2>
+            <p class="cta__body" data-i18n="cta.body">
+              One 30-minute call, one real workflow, one working prototype on your own data — not a canned demo.
+            </p>
+            <div class="cta__actions">
+              <a class="btn btn--primary" href="mailto:trustcote@foxmail.com?subject=Demo%20request" data-magnetic>
+                <span data-i18n="cta.b1">Book a demo</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h15M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="mailto:trustcote@foxmail.com" data-i18n="cta.b2">Email the team</a>
+            </div>
+            <p class="cta__note" data-i18n="cta.note">Reply within one business day · trustcote@foxmail.com</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ 页脚 ============ -->
+  <!-- ============ Footer ============ -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
           <a class="brand" href="#top" aria-label="Trust Cote">
-            <span class="brand__mark" aria-hidden="true"></span>
+            <span class="brand__mark" aria-hidden="true">
+              <img src="assets/logo-tc.jpg" alt="" width="38" height="38" />
+            </span>
             <span class="brand__text">
               <span class="brand__cn">信核</span>
               <span class="brand__en">TRUST COTE</span>
@@ -554,6 +795,7 @@ curl https://api.trustcote.ai/v1/agents/renewal-brief/runs \
           </a>
           <p class="footer__tagline" data-i18n="foot.tagline">Trusted agents for enterprise operations.</p>
           <a class="footer__mail" href="mailto:trustcote@foxmail.com">trustcote@foxmail.com</a>
+          <span class="footer__status" data-i18n="foot.status">All systems operational</span>
         </div>
 
         <div>
@@ -589,11 +831,20 @@ curl https://api.trustcote.ai/v1/agents/renewal-brief/runs \
 
       <div class="footer__bottom">
         <span data-i18n="foot.rights">© 2026 Trust Cote. All rights reserved.</span>
+        <span class="footer__sign" data-i18n="foot.sign">Built for teams that need receipts</span>
       </div>
     </div>
+    <span class="footer__word" aria-hidden="true">TRUST COTE</span>
   </footer>
 
-  <!-- ============ 脚本：先字典，后服务，最后统一初始化 ============ -->
+  <!-- ============ Scripts ============ -->
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/splash.service.js"></script>
+  <script defer src="js/parallax.service.js"></script>
+  <script defer src="js/motion.service.js"></script>
+  <script defer src="js/ui.service.js"></script>
+  <script defer src="js/security.js"></script>
   <script defer src="js/i18n/dictionary.en.js"></script>
   <script defer src="js/i18n/dictionary.zh.js"></script>
   <script defer src="js/i18n/i18n.service.js"></script>
@@ -603,6 +854,8 @@ curl https://api.trustcote.ai/v1/agents/renewal-brief/runs \
   <script defer src="js/trace.service.js"></script>
   <script defer src="js/tabs.service.js"></script>
   <script defer src="js/copy.service.js"></script>
+  <script defer src="js/vendors.service.js"></script>
+  <script defer src="js/protect.service.js"></script>
   <script defer src="js/auth/auth.service.js"></script>
   <script defer src="js/auth/auth.ui.js"></script>
   <script defer src="js/boot.js"></script>

@@ -1,61 +1,54 @@
-/* 首屏示例运行卡片：以「一次真实运行」代替产品配图。 */
+/* ==========================================================================
+   Trace — the hero's live-run instrument. Evidence instead of a product shot.
+   ========================================================================== */
 
 .trace {
   position: relative;
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--r-xl);
+  background: var(--glass-strong);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-hi);
   overflow: hidden;
 }
 
 .trace::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 58%);
-  pointer-events: none;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
 }
 
-/* 一条扫描线，暗示「正在运行」，不参与布局 */
+/* Corner ticks: instrument panel cue, purely decorative. */
 .trace::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent, var(--accent-soft), transparent);
-  opacity: 0;
-  animation: trace-scan 6s var(--ease-in-out) infinite;
+  inset: 10px;
+  border-radius: calc(var(--r-xl) - 8px);
   pointer-events: none;
-}
-
-@keyframes trace-scan {
-  0% {
-    transform: translateY(-120px);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.9;
-  }
-  70% {
-    opacity: 0.35;
-  }
-  100% {
-    transform: translateY(520px);
-    opacity: 0;
-  }
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left top / 1px 12px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right top / 1px 12px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) left bottom / 1px 12px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 12px 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) right bottom / 1px 12px no-repeat;
+  opacity: 0.55;
 }
 
 .trace__head {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 16px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--line-soft);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -64,36 +57,28 @@
 .trace__live {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   color: var(--accent);
 }
 
-.trace__live i {
-  position: relative;
-  width: 5px;
-  height: 5px;
+.trace__live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: live-pulse 2s var(--ease-in-out) infinite;
 }
 
-.trace__live i::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  animation: trace-ping 2.4s var(--ease-out) infinite;
-}
-
-@keyframes trace-ping {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.8;
-  }
-  70%,
+@keyframes live-pulse {
+  0%,
   100% {
-    transform: scale(1.8);
-    opacity: 0;
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
   }
 }
 
@@ -106,48 +91,53 @@
 }
 
 .trace__goal {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line-soft);
-  font-size: 12.5px;
-  line-height: 1.5;
+  margin: 16px 20px 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--text-2);
 }
 
 .trace__goal b {
+  display: block;
+  margin-bottom: 4px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-3);
-  margin-right: 6px;
 }
 
 .trace__steps {
   display: grid;
-  padding: 6px 0;
+  gap: 1px;
+  padding: 2px 10px 8px;
 }
 
 .trace__step {
+  position: relative;
   display: grid;
-  grid-template-columns: 14px 84px minmax(0, 1fr);
+  grid-template-columns: 14px 82px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
-  padding: 8px 16px;
+  padding: 9px 10px;
+  border-radius: var(--r-xs);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.02em;
   color: var(--text-3);
-  transition: color var(--dur-2) var(--ease-out);
+  transition: color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
 }
 
 .trace__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  transition: background-color var(--dur-2) var(--ease-out),
-    border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+  width: 9px;
+  height: 2px;
+  background: var(--line-strong);
+  transition: background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
 .trace__key {
@@ -156,12 +146,12 @@
 
 .trace__meta {
   justify-self: end;
-  text-align: right;
-  font-size: 10.5px;
-  color: var(--text-3);
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 10px;
+  color: var(--text-3);
 }
 
 .trace__step.is-done {
@@ -169,26 +159,17 @@
 }
 
 .trace__step.is-done .trace__dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--text-2);
 }
 
 .trace__step.is-active {
   color: var(--text);
+  background: var(--surface-2);
 }
 
 .trace__step.is-active .trace__dot {
-  background: var(--text);
-  border-color: var(--text);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-  animation: trace-dot 1.6s var(--ease-in-out) infinite;
-}
-
-@keyframes trace-dot {
-  50% {
-    box-shadow: 0 0 0 6px transparent;
-  }
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
 }
 
 .trace__step.is-active .trace__meta {
@@ -197,18 +178,18 @@
 
 .trace__bar {
   height: 2px;
-  margin: 4px 16px 0;
+  margin: 6px 20px 0;
+  border-radius: var(--r-pill);
   background: var(--line-soft);
-  border-radius: 2px;
   overflow: hidden;
 }
 
 .trace__bar-fill {
   display: block;
-  height: 100%;
   width: 0;
-  background: var(--accent);
-  border-radius: 2px;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-signal);
   transition: width 700ms var(--ease-out);
 }
 
@@ -216,19 +197,66 @@
   display: flex;
   justify-content: space-between;
   gap: var(--sp-4);
-  padding: 10px 16px;
+  padding: 13px 20px 17px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
+  font-size: 9px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-3);
 }
 
+[data-lang="zh"] .trace__head,
+[data-lang="zh"] .trace__foot {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .trace::after,
-  .trace__live i::after,
-  .trace__step.is-active .trace__dot {
+  .trace__live::before {
     animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .trace__head {
+    padding-inline: 16px;
+    font-size: 9px;
+  }
+
+  .trace__goal {
+    margin-inline: 16px;
+    padding: 12px 13px;
+    font-size: 12px;
+  }
+
+  .trace__steps {
+    padding-inline: 8px;
+  }
+
+  .trace__step {
+    grid-template-columns: 12px 66px minmax(0, 1fr);
+    gap: 8px;
+    padding-inline: 8px;
+    font-size: 10.5px;
+  }
+
+  .trace__meta {
+    font-size: 9.5px;
+  }
+
+  .trace__bar {
+    margin-inline: 16px;
+  }
+
+  .trace__foot {
+    padding-inline: 16px;
+    font-size: 8.5px;
+  }
+
+  [data-lang="zh"] .trace__foot,
+  [data-lang="zh"] .trace__head {
+    font-size: 10px;
   }
 }
